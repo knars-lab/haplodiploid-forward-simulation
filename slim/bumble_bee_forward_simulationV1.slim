@@ -35,20 +35,20 @@ initialize() {
 		defineConstant("max_queens_per_colony", 100);
 	if (!exists("sex_ratio"))
 		defineConstant("sex_ratio", 0.3);
+	if (!exists("mean_colony_size"))
+    defineConstant("mean_colony_size", 100);
+	if (!exists("sd_colony"))
+    defineConstant("sd_colony", 25);
 		
 	// hyperparameters
 	if (!exists("p_queen_success_scaling"))
 		defineConstant("p_queen_success_scaling", 0.7);
 	if (!exists("p_population_size_scaling"))
 		defineConstant("p_population_size_scaling", 0.8);
-	if (!exists("p_colony_size_scaling"))
-		defineConstant("p_colony_size_scaling", 0.5);
 	if (!exists("p_new_queen_scaling"))
 		defineConstant("p_new_queen_scaling", 0.5);
 	if (!exists("sd_control_queen"))
 		defineConstant("sd_control_queen", 50); 
-	if (!exists("sd_control_colony"))
-		defineConstant("sd_control_colony", 50);
 
 	// genetic parameters
 	if (!exists("mutation_rate"))
@@ -250,7 +250,7 @@ reproduction(p1) {
 	
 	// p value for each queen to relate queen production to the colony size 
 	p_queen = p_new_queen_scaling * (colony_sizes_cur / max_colony_size);
-
+	
 	// every colony gets its own queen probability, which depend on p_queen
 	p_colony = rbinom(size(queens), sd_control_queen, p_queen) / sd_control_queen;
 
@@ -278,14 +278,16 @@ reproduction(p1) {
 		candidate_queen_count = size(candidate_parent_colony);
 		
 		
-		// base probability (capped at 1)
-		p_colony_size = pmin(1.0, p_colony_size_scaling);
+//		// base probability (capped at 1)
+//		p_colony_size = pmin(1.0, p_colony_size_scaling);
+//
+//		// every candidate gets its own noisy colony-size probability
+//		p_colony = rbinom(candidate_queen_count, sd_control_colony, p_colony_size) / sd_control_colony;
+//
+//		// colony sizes drawn from that probability
+//		colony_sizes_next = rbinom(candidate_queen_count, max_colony_size, p_colony);
 
-		// every candidate gets its own noisy colony-size probability
-		p_colony = rbinom(candidate_queen_count, sd_control_colony, p_colony_size) / sd_control_colony;
-
-		// colony sizes drawn from that probability
-		colony_sizes_next = rbinom(candidate_queen_count, max_colony_size, p_colony);
+		colony_sizes_next = asInteger(pmax(rnorm(candidate_queen_count, mean_colony_size, sd_colony), 1.0));
 		
 		
 		// Down sample candidates when total exceeds the maximum population size
@@ -371,8 +373,8 @@ reproduction(p1) {
 	
 	// Colony size of every founding queen (same logic as the colony size draw in reproduction)
 	n_f = sum(p1.individuals.sex == "F");
-	p0 = min(1.0, p_colony_size_scaling);
-	sim.setValue("colony_sizes_next", rbinom(n_f, max_colony_size, p0));
+	sim.setValue("colony_sizes_next",
+    asInteger(pmax(rnorm(n_f, mean_colony_size, sd_colony), 1.0)));
 
 	// header for run output
 	catn("Generation FixedMutations expected_heterozygosity_colony_founding_queens Nf Nm Ne N  colony_size new_queens raw_queens");

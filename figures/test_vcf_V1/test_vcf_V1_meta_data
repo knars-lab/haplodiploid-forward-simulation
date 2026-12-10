@@ -1,0 +1,13 @@
+Meta data test_vcf_V1
+test_vcf_V1_1 : 500 | {'start_population_size': 5000, 'starting_virgin_queens': 300, 'max_queens_per_colony': 100, 'max_colony_size': 200, 'sex_ratio': 0.3, 'mean_colony_size': 50, 'p_population_size_scaling': 0.9, 'p_new_queen_scaling': 0.5, 'p_queen_success_scaling': 0.8, 'mutation_rate': 3.6e-09, 'recombination_rate': 9e-08, 'sd_control_queen': 50, 'sd_colony': 20}
+test_vcf_V1_1 : run time: 0 min 0.57 sec
+test_vcf_V1_2 : 500 | {'start_population_size': 5000, 'starting_virgin_queens': 300, 'max_queens_per_colony': 100, 'max_colony_size': 200, 'sex_ratio': 0.3, 'mean_colony_size': 50, 'p_population_size_scaling': 0.9, 'p_new_queen_scaling': 0.5, 'p_queen_success_scaling': 0.8, 'mutation_rate': 3.6e-09, 'recombination_rate': 9e-08, 'sd_control_queen': 50, 'sd_colony': 30}
+test_vcf_V1_2 : run time: 0 min 0.57 sec
+test_vcf_V1_3 : 500 | {'start_population_size': 5000, 'starting_virgin_queens': 300, 'max_queens_per_colony': 100, 'max_colony_size': 200, 'sex_ratio': 0.3, 'mean_colony_size': 50, 'p_population_size_scaling': 0.9, 'p_new_queen_scaling': 0.5, 'p_queen_success_scaling': 0.8, 'mutation_rate': 3.6e-09, 'recombination_rate': 9e-08, 'sd_control_queen': 50, 'sd_colony': 40}
+test_vcf_V1_3 : run time: 0 min 0.56 sec
+test_vcf_V1_4 : 500 | {'start_population_size': 5000, 'starting_virgin_queens': 300, 'max_queens_per_colony': 100, 'max_colony_size': 200, 'sex_ratio': 0.3, 'mean_colony_size': 50, 'p_population_size_scaling': 1.0, 'p_new_queen_scaling': 0.5, 'p_queen_success_scaling': 0.8, 'mutation_rate': 3.6e-09, 'recombination_rate': 9e-08, 'sd_control_queen': 50, 'sd_colony': 20}
+test_vcf_V1_4 : run time: 0 min 0.65 sec
+test_vcf_V1_5 : 500 | {'start_population_size': 5000, 'starting_virgin_queens': 300, 'max_queens_per_colony': 100, 'max_colony_size': 200, 'sex_ratio': 0.3, 'mean_colony_size': 50, 'p_population_size_scaling': 1.0, 'p_new_queen_scaling': 0.5, 'p_queen_success_scaling': 0.8, 'mutation_rate': 3.6e-09, 'recombination_rate': 9e-08, 'sd_control_queen': 50, 'sd_colony': 30}
+test_vcf_V1_5 : run time: 0 min 0.64 sec
+test_vcf_V1_6 : 500 | {'start_population_size': 5000, 'starting_virgin_queens': 300, 'max_queens_per_colony': 100, 'max_colony_size': 200, 'sex_ratio': 0.3, 'mean_colony_size': 50, 'p_population_size_scaling': 1.0, 'p_new_queen_scaling': 0.5, 'p_queen_success_scaling': 0.8, 'mutation_rate': 3.6e-09, 'recombination_rate': 9e-08, 'sd_control_queen': 50, 'sd_colony': 40}
+test_vcf_V1_6 : run time: 0 min 0.66 sec
