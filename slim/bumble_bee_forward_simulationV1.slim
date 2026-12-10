@@ -278,15 +278,6 @@ reproduction(p1) {
 		candidate_queen_count = size(candidate_parent_colony);
 		
 		
-//		// base probability (capped at 1)
-//		p_colony_size = pmin(1.0, p_colony_size_scaling);
-//
-//		// every candidate gets its own noisy colony-size probability
-//		p_colony = rbinom(candidate_queen_count, sd_control_colony, p_colony_size) / sd_control_colony;
-//
-//		// colony sizes drawn from that probability
-//		colony_sizes_next = rbinom(candidate_queen_count, max_colony_size, p_colony);
-
 		colony_sizes_next = asInteger(pmax(rnorm(candidate_queen_count, mean_colony_size, sd_colony), 1.0));
 		
 		
