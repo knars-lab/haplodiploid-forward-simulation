@@ -1,5 +1,5 @@
 import numpy as np
-
+import pandas as pd
 
 def parse_to_dict(data):
     lines = []
@@ -113,5 +113,20 @@ def get_traj(simulation_len,
     k_traj_vector = numpy_to_eidos(k_traj)
 
     return k_traj_vector, k_traj
+
+def labels_to_file(df, sd_colony, labels_path, run, exp_name):
+    ne_gt = df["ne"]
+
+    labels = pd.DataFrame({
+        "sd_colony": [sd_colony],
+        "Ne": [ne_gt.tolist()]
+    })
+
+    labels.to_csv(
+        labels_path / f"{exp_name}_labels_run{run + 1}.csv",
+        index=False
+    )
+
+
 
 

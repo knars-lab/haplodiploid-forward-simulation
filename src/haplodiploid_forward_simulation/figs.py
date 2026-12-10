@@ -108,7 +108,7 @@ def expected_heterozygosity_fig(df, project_root, fig_name, exp_name):
                 dpi=300, bbox_inches="tight")
     plt.close(fig)
 
-def colony_size_distribution_fig(df, project_root, fig_name, exp_name):
+def colony_size_distribution_fig(df, project_root, exp_name, fig_name):
 
     colony_sizes = df["cs"]
 
